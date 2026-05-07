@@ -5,7 +5,7 @@ set -euo pipefail
 #   CUDA_VISIBLE_DEVICES=0 bash run_few_shot.sh ETTh1 /data/wanganna/NIPS/datasets cuda:0
 #   CUDA_VISIBLE_DEVICES=0 bash run_few_shot.sh Weather /data/wanganna/NIPS/datasets cuda:0
 
-DATASET=${1:-Electricity}
+DATASET=${1:-ETTh1}
 DATA_ROOT=${2:-/data/wanganna/NIPS/datasets}
 DEVICE=${3:-cuda:0}
 SAVE_DIR=${4:-./outputs_few_shot}
