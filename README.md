@@ -1,6 +1,6 @@
 # CHRONOS: Causal Hypergraph Reasoning with Ontological Networks and Overarching Semantic Priors for Time Series Forecasting
 
-This repository contains the official implementation of the paper **"CHRONOS: Causal Hypergraph Reasoning with Ontological Networks and Overarching Semantic Priors for Time Series Forecasting"**.
+This repository contains the official implementation of the paper **CHRONOS: Causal Hypergraph Reasoning with Ontological Networks and Overarching Semantic Priors for Time Series Forecasting**.
 
 ## 🔍 Method Overview
 
@@ -14,6 +14,8 @@ CHRONOS is a mechanism‑level framework for time series forecasting that integr
 
 - **Locality‑Preserving Counterfactual Forecasting:**  
    Implements a hypergraph‑aware masked attention mechanism that ensures intervention effects propagate only through relevant causal hyperedges. This allows counterfactual reasoning under hypothetical interventions while maintaining faithfulness to the learned causal structure.
+
+![Method Overview](CHRONOS.png)
 
 ## 📈 Key Results
 
@@ -39,7 +41,7 @@ pip install -r requirements.txt
 ```
 
 ### Running Experiments  
-To reproduce the long‑term and ultra-long-term forecasting experiments, execute:  
+To reproduce the long‑term and ultra-long-range forecasting experiments, execute:  
 
 ```
 python main.py --data_root /data/xxx/datasets
