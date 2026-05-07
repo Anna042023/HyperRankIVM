@@ -17,6 +17,29 @@ CHRONOS is a mechanism‑level framework for time series forecasting that integr
 
 ![Method Overview](CHRONOS.png)
 
+## 💾 Datasets
+
+Statistical summary of experimental datasets.
+
+| Dataset | Frequency | Dimension | Horizon |
+|:-------:|:---------:|:---------:|:-------:|
+| ETTh1 | 1 hour | 7 | {96, 192, 336, 720} |
+| ETTh2 | 1 hour | 7 | {96, 192, 336, 720} |
+| ETTm1 | 15 minutes | 7 | {96, 192, 336, 720} |
+| ETTm2 | 15 minutes | 7 | {96, 192, 336, 720} |
+| Weather | 10 minutes | 21 | {96, 192, 336, 720} |
+| Electricity | 1 hour | 321 | {96, 192, 336, 720} |
+| Traffic | 1 hour | 862 | {96, 192, 336, 720} |
+| M4-Hourly | 1 hour | 1 | 48 |
+| M4-Daily | 1 day | 1 | 14 |
+| M4-Weekly | 1 week | 1 | 13 |
+| M4-Monthly | 1 month | 1 | 18 |
+| M4-Quarterly | 3 months | 1 | 8 |
+| M4-Yearly | 1 year | 1 | 6 |
+
+The above datasets are available on [Google Drive](https://drive.google.com/file/d/1O_LcouRCdjqKRy3MD08057Hjka2k-9In/view?usp=drive_link).
+
+
 ## 📈 Key Results
 
 CHRONOS consistently achieves state‑of‑the‑art performance across a wide range of forecasting benchmarks:  
