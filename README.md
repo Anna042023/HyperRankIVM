@@ -92,53 +92,68 @@ bash run_zero_shot.sh
 
 ## 📁 Code Structure  
 ```                   
-│
-├── datasets/                         # Dataset directory
-│   ├── ETTh1.csv                    # ETTh1
-│   ├── ETTh2.csv                    # ETTh2
-│   ├── ETTm1.csv                    # ETTm1
-│   ├── ETTm2.csv                    # ETTm2
-│   ├── weather.csv                  # Weather
-│   ├── electricity.csv              # Electricity
-│   ├── traffic.csv                  # Traffic
-│   ├── m4/                          # M4 competition data
-│   └── ...
-│
-├── long/                         # long-term forecasting code
-│   ├── config.py         
-│   ├── data_utils.py         
-│   ├── chronos-model.py        
-│   └── priors.py
-│   └── ...
-│
-├── short/                         # short-term forecasting code
-│   ├── config.py         
-│   ├── data_utils.py         
-│   ├── chronos-model.py        
-│   └── priors.py
-│   └── ...
-│
-├── ultra/                         # ultra-long-term forecasting code
-│   ├── config.py         
-│   ├── data_utils.py         
-│   ├── chronos-model.py        
-│   └── priors.py
-│   └── ...
-│
-├── few_shot/                         # few_shot forecasting code
-│   ├── config.py         
-│   ├── data_utils.py         
-│   ├── chronos-model.py        
-│   └── priors.py
-│   └── ...
-│
-├── zero/                         # zero_shot forecasting code
-│   ├── config.py         
-│   ├── data_utils.py         
-│   ├── chronos-model.py        
-│   └── priors.py
-│   └── ...
-│
-├── README.md                        # This document
-└── requirements.txt                 # Python dependencies
+|
+├── README.md                                     # Project description and running instructions
+├── requirements.txt                              # Python environment dependencies
+|
+├── long/                                         # Long-term forecasting experiments
+|   ├── chronos_model.py                          # CHRONOS forecasting model
+|   ├── config.py                                 # Long-term experiment configuration
+|   ├── data_utils.py                             # Dataset loading and preprocessing
+|   ├── hypergraph.py                             # Causal hypergraph construction
+|   ├── main.py                                   # Long-term experiment entry
+|   ├── pairwise_causal.py                        # Pairwise causal graph learning
+|   ├── priors.py                                 # Ontology and semantic prior construction
+|   ├── train_eval.py                             # Training and evaluation pipeline
+|   └── variable_metadata.py                      # Variable description and metadata
+|
+├── short/                                        # Short-term forecasting experiments on M4
+|   ├── chronos_model.py                          # CHRONOS forecasting model
+|   ├── config.py                                 # Short-term experiment configuration
+|   ├── data_utils.py                             # M4 data loading and preprocessing
+|   ├── hypergraph.py                             # Causal hypergraph construction
+|   ├── main.py                                   # Short-term experiment entry
+|   ├── metrics.py                                # M4 evaluation metrics
+|   ├── pairwise_causal.py                        # Pairwise causal graph learning
+|   ├── priors.py                                 # Ontology and semantic prior construction
+|   ├── run_m4.sh                                 # Shell script for M4 experiments
+|   ├── statistical.py                            # Statistical forecasting baselines / helpers
+|   ├── train_eval.py                             # Training and evaluation pipeline
+|   └── variable_metadata.py                      # Variable description and metadata
+|
+├── ultra/                                        # Ultra-long-range forecasting experiments
+|   ├── chronos_model.py                          # CHRONOS forecasting model
+|   ├── config.py                                 # Ultra experiment configuration
+|   ├── data_utils.py                             # Dataset loading and preprocessing
+|   ├── hypergraph.py                             # Causal hypergraph construction
+|   ├── main.py                                   # Ultra experiment entry
+|   ├── pairwise_causal.py                        # Pairwise causal graph learning
+|   ├── priors.py                                 # Ontology and semantic prior construction
+|   ├── train_eval.py                             # Training and evaluation pipeline
+|   └── variable_metadata.py                      # Variable description and metadata
+|
+├── few_shot/                                     # Few-shot forecasting experiments
+|   ├── chronos_model.py                          # CHRONOS forecasting model
+|   ├── config.py                                 # Few-shot experiment configuration
+|   ├── data_utils.py                             # Dataset loading and preprocessing
+|   ├── hypergraph.py                             # Causal hypergraph construction
+|   ├── main.py                                   # Few-shot experiment entry
+|   ├── pairwise_causal.py                        # Pairwise causal graph learning
+|   ├── priors.py                                 # Ontology and semantic prior construction
+|   ├── run_few_shot.sh                           # Shell script for few-shot experiments
+|   ├── train_eval.py                             # Training and evaluation pipeline
+|   └── variable_metadata.py                      # Variable description and metadata
+|
+└── zero_shot/                                    # Zero-shot forecasting experiments
+    ├── chronos_model.py                          # CHRONOS forecasting model
+    ├── config.py                                 # Zero-shot experiment configuration
+    ├── data_utils.py                             # Dataset loading and preprocessing
+    ├── hypergraph.py                             # Causal hypergraph construction
+    ├── main.py                                   # Zero-shot experiment entry
+    ├── pairwise_causal.py                        # Pairwise causal graph learning
+    ├── priors.py                                 # Ontology and semantic prior construction
+    ├── run_zero_shot.sh                          # Shell script for zero-shot experiments
+    ├── train_eval.py                             # Training and evaluation pipeline
+    ├── variable_metadata.py                      # Variable description and metadata
+    └── zero_shot_train_eval.py                   # Zero-shot-specific training and evaluation
 ```
