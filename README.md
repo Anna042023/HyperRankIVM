@@ -1,6 +1,6 @@
 # CHRONOS: Causal Hypergraph Reasoning with Ontological Networks and Overarching Semantic Priors for Time Series Forecasting
 
-<img src="https://img.shields.io/badge/Paper-NeurIPS-blue" alt="Paper">  <img src="https://img.shields.io/badge/Dataset-Public-green" alt="Dataset">
+<img src="https://img.shields.io/badge/Paper-AAAI-blue" alt="Paper">  <img src="https://img.shields.io/badge/Dataset-Public-green" alt="Dataset">
 
 This repository contains the official implementation of the paper **CHRONOS: Causal Hypergraph Reasoning with Ontological Networks and Overarching Semantic Priors for Time Series Forecasting**.
 
