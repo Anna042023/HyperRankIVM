@@ -1,17 +1,13 @@
-# HyperRankIVM
-
-**Sparse Joint Maintenance of Ranked Hypergraph Views and Dependent Aggregates**
+# Sparse Joint Maintenance of Ranked Hypergraph Views and Dependent Aggregates
 
 ![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQLite-WAL-003B57?logo=sqlite&logoColor=white)
 ![PyTorch](https://img.shields.io/badge/PyTorch-Forecasting-EE4C2C?logo=pytorch&logoColor=white)
 ![Data](https://img.shields.io/badge/Data-Google%20Drive-34A853?logo=googledrive&logoColor=white)
 
-Anna Wang, Chao Zhang, Wentao Li, and Deyu Li
-
 HyperRankIVM maintains ranked hypergraph views and their dependent numerical aggregates as selected variable groups change. Rather than recompiling the entire view after each revision, it propagates signed group updates through pair-support counts, directed rankings, reciprocal neighborhoods and row factors. The downstream consumer evaluates a complete output using the current global neighborhood width.
 
-## 🧩 Method
+## 🧩 Method Overview
 
 The maintained query follows the operator order below:
 
@@ -34,7 +30,7 @@ Here $A_i$ is the sum of distinct neighbor values, $L_i$ is the value of the lar
 
 ## 📊 Datasets
 
-The database evaluation in the manuscript uses the following six sequential datasets (Table 3). Group counts refer to the candidate relations in that evaluation, not the number of selected groups.
+The database experiments use six multivariate time-series datasets. The ETT datasets record electricity transformer measurements, Weather contains meteorological variables, and Electricity records hourly electricity consumption. The last column gives the number of candidate groups.
 
 | Dataset | Frequency | Observations | Variables | Candidate groups |
 |:--|:--|--:|--:|--:|
@@ -47,46 +43,51 @@ The database evaluation in the manuscript uses the following six sequential data
 
 **Download:** [Google Drive](https://drive.google.com/file/d/1O_LcouRCdjqKRy3MD08057Hjka2k-9In/view?usp=drive_link).
 
-Download the dataset archive and extract the required CSV files into `datasets/`. The link is shared with the original forecasting application and may contain additional benchmarks. Traffic and M4 are not among the six database replay datasets above. The synthetic SQLite experiments generate their workloads internally and do not require these downloads.
+Download the dataset archive and extract the CSV files into `datasets/`. The synthetic SQLite workloads do not require external datasets.
 
-In the paper's chronological replay, the training prefixes contain 8,640 hourly ETT rows, 34,560 minute ETT rows, or the first 70% of Weather/Electricity rows. Four subsequent windows of 256 observations define revisions. Small datasets enumerate pairs and triples; Electricity uses bounded candidates from training-prefix correlations. This is the database replay protocol, distinct from the source forecasting training split.
+For chronological replay, the fitting prefix contains 8,640 observations for ETTh, 34,560 for ETTm, and 70% of the observations for Weather and Electricity. Four subsequent windows of 256 observations define group revisions. Candidate groups are constructed from pairs and triples on the smaller datasets and from bounded correlation neighborhoods on Electricity.
 
-## 📂 Repository structure
+## 📂 Repository Structure
 
 ```text
-HyperRankIVM/
-├── README.md
-├── requirements.txt
-├── .gitignore
-├── datasets/
-│   └── README.md
-├── experiments/
-│   ├── rank_maintenance/      # Count/rank reference and controlled replay
-│   ├── policy_calibration/    # Calibrated execution policies and inputs
-│   ├── streaming_policy/      # Stateful online policy comparison
-│   ├── frontier_replay/       # Concentrated and dispersed revisions
-│   ├── symmetric_storage/    # Canonical pairs and matched plan replay
-│   └── sqlite_wal/           # File-backed SQLite and direct adjacency
-├── forecasting/
-│   ├── main.py               # Source forecasting application entry point
-│   ├── config.py
-│   ├── chronos_model.py      # Hypergraph-aware numerical consumer
-│   ├── hypergraph.py         # Group selection and mask compilation
-│   ├── pairwise_causal.py
-│   ├── priors.py
-│   ├── variable_metadata.py
-│   ├── data_utils.py
-│   ├── train_eval.py
-│   └── requirements.txt
-└── tests/
-    └── test_neighbor_cache.py
+📦 HyperRankIVM/
+├── 📄 README.md
+├── 📄 requirements.txt
+├── 📄 .gitignore
+├── 📁 datasets/
+│   └── 📄 README.md
+├── 📁 experiments/
+│   ├── 📁 rank_maintenance/      # Support counts and ranked views
+│   ├── 📁 policy_calibration/    # Execution policy calibration
+│   │   ├── 🐍 run.py
+│   │   ├── 🐍 analyze.py
+│   │   ├── 📊 calibration_cases.csv
+│   │   ├── 📊 calibration_timings.csv
+│   │   └── 📄 model.json
+│   ├── 📁 streaming_policy/       # Online policy selection
+│   ├── 📁 frontier_replay/        # Structural update frontiers
+│   ├── 📁 symmetric_storage/      # Canonical pair storage
+│   └── 📁 sqlite_wal/             # File-backed SQLite execution
+├── 📁 forecasting/
+│   ├── 🐍 main.py
+│   ├── 🐍 config.py
+│   ├── 🐍 chronos_model.py        # Numerical consumer
+│   ├── 🐍 hypergraph.py           # Hypergraph and mask construction
+│   ├── 🐍 pairwise_causal.py
+│   ├── 🐍 priors.py
+│   ├── 🐍 variable_metadata.py
+│   ├── 🐍 data_utils.py
+│   ├── 🐍 train_eval.py
+│   └── 📄 requirements.txt
+└── 📁 tests/
+    └── 🐍 test_neighbor_cache.py
 ```
 
-Each experiment directory contains `run.py` and `analyze.py`. The calibration directory also contains the supplied calibration cases, timings and fitted model parameters required by the online policy drivers. These are inputs, not fresh evaluation results.
+Each experiment directory contains `run.py` and `analyze.py`. The policy calibration directory also stores the calibration inputs used by the streaming experiments.
 
 ## ⚙️ Installation
 
-Run commands from the repository root. The SQLite experiments use Python 3.13; the supplied numerical environment uses SQLite 3.46.1. A SQLite build with WAL and `dbstat` support is required for the file-backed experiment.
+Run commands from the repository root. The SQLite experiments were configured for Python 3.13 and SQLite 3.46.1. A SQLite build with WAL and `dbstat` support is required for the file-backed experiment.
 
 ```bash
 python -m venv .venv
@@ -96,9 +97,9 @@ python -m pip install -r requirements.txt
 
 On Windows, use `.venv\Scripts\activate` instead of the `source` command. SQLite is provided by Python's `sqlite3` module.
 
-## 🚀 Running the database experiments
+## 🚀 Running the Database Experiments
 
-### File-backed SQLite (Table 9 protocol)
+### File-backed SQLite
 
 ```bash
 python experiments/sqlite_wal/run.py
@@ -117,7 +118,7 @@ python experiments/policy_calibration/run.py
 python experiments/policy_calibration/analyze.py
 ```
 
-To use the supplied calibration instead of fitting again:
+To reuse existing calibration parameters:
 
 ```bash
 python experiments/policy_calibration/run.py --resume-calibrated
@@ -157,9 +158,9 @@ python experiments/symmetric_storage/analyze.py
 
 The runners generate CSV/JSON records in their respective directories; the analysis scripts generate summary tables and plots. Run in a writable checkout. Repeated measurements depend on hardware, OS, SQLite version and storage.
 
-## 🔮 Forecasting application
+## 🔮 Forecasting Application
 
-The `forecasting/` directory retains the source long-term forecasting application underlying the paper's group construction and numerical consumer. Its neighbor-index cache includes tensor identity and mutation version. It is not the historical fixed-model database integration harness.
+The `forecasting/` directory implements group construction, semantic and ontological priors, and hypergraph-aware forecasting. The neighbor-index cache tracks tensor identity and mutation version.
 
 Install the optional application dependencies separately:
 
@@ -168,7 +169,7 @@ python -m pip install -r forecasting/requirements.txt
 python forecasting/main.py --help
 ```
 
-Example source-model training (not a reproduction of the paper's fixed-checkpoint experiment):
+Train the forecasting model on ETTh1:
 
 ```bash
 python forecasting/main.py --data_root ./datasets --dataset ETTh1 \
@@ -184,19 +185,13 @@ The cache regression test requires PyTorch:
 python -m unittest discover -s tests
 ```
 
-## 📈 Results and reproducibility
+## 📈 Experimental Results
 
-The manuscript reports a 1.168× geometric mean of condition-median speedups across 144 matched Electricity-based serial requests and exact agreement of 16,515,072 forecast values under common CPU execution. Those are paper-reported results. The supplied archive does not contain the original six-dataset replay programs, all historical operator/request drivers, raw historical timings, fixed checkpoints or pointwise forecasts. Consequently, the historical results cannot be independently reproduced from this repository alone, even after downloading the datasets.
+| Evaluation | Result reported in the paper |
+|:--|:--|
+| Structural operator comparison | 400 matched timings |
+| Serial SQLite-to-consumer requests | 144 requests across 12 conditions |
+| Sparse-threshold vs. dense-state threshold | 1.168× geometric mean speedup of condition medians |
+| Fixed-model CPU forecast agreement | 16,515,072 identical forecast values |
 
-The included synthetic drivers are separate experiments. They cover count/rank maintenance, policy calibration, frontier-sensitive replay, symmetric storage and file-backed SQLite execution. The original WAL experiment reports 1.156× and 1.241× checkpoint-inclusive geometric-mean stream speedups for half/dense and half/direct relative to full/dense, respectively. Fresh runs may produce different latency ratios. The source forecasting code supports application-level training; it does not substitute for the missing historical integration harness. The prototype is serial and does not claim atomic publication across concurrent SQL and tensor readers.
-
-## 📚 Citation
-
-```bibtex
-@article{wang2027hyperrankivm,
-  title   = {Sparse Joint Maintenance of Ranked Hypergraph Views and Dependent Aggregates},
-  author  = {Wang, Anna and Zhang, Chao and Li, Wentao and Li, Deyu},
-  year    = {2027},
-  note    = {Manuscript}
-}
-```
+The included benchmark scripts cover controlled structural updates, policy selection, symmetric storage and file-backed SQLite execution. The six-dataset replay drivers, historical request traces and fixed-model checkpoints are not included; reproducing the corresponding paper results requires these additional artifacts. The forecasting entry point trains the application model separately. The database prototype supports serial execution.
