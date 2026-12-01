@@ -51,36 +51,36 @@ For chronological replay, the fitting prefix contains 8,640 observations for ETT
 
 ```text
 📦 HyperRankIVM/
-├── 📄 README.md
-├── 📄 requirements.txt
-├── 📄 .gitignore
-├── 📁 datasets/
-│   └── 📄 README.md
-├── 📁 experiments/
-│   ├── 📁 rank_maintenance/      # Support counts and ranked views
-│   ├── 📁 policy_calibration/    # Execution policy calibration
-│   │   ├── 🐍 run.py
-│   │   ├── 🐍 analyze.py
-│   │   ├── 📊 calibration_cases.csv
-│   │   ├── 📊 calibration_timings.csv
-│   │   └── 📄 model.json
-│   ├── 📁 streaming_policy/       # Online policy selection
-│   ├── 📁 frontier_replay/        # Structural update frontiers
-│   ├── 📁 symmetric_storage/      # Canonical pair storage
-│   └── 📁 sqlite_wal/             # File-backed SQLite execution
-├── 📁 forecasting/
-│   ├── 🐍 main.py
-│   ├── 🐍 config.py
-│   ├── 🐍 chronos_model.py        # Numerical consumer
-│   ├── 🐍 hypergraph.py           # Hypergraph and mask construction
-│   ├── 🐍 pairwise_causal.py
-│   ├── 🐍 priors.py
-│   ├── 🐍 variable_metadata.py
-│   ├── 🐍 data_utils.py
-│   ├── 🐍 train_eval.py
-│   └── 📄 requirements.txt
-└── 📁 tests/
-    └── 🐍 test_neighbor_cache.py
+├── README.md
+├── requirements.txt
+├── .gitignore
+├── 📊 datasets/
+│   └── README.md
+├── 🧪 experiments/
+│   ├── rank_maintenance/      # Support counts and ranked views
+│   ├── policy_calibration/    # Execution policy calibration
+│   │   ├── run.py
+│   │   ├── analyze.py
+│   │   ├── calibration_cases.csv
+│   │   ├── calibration_timings.csv
+│   │   └── model.json
+│   ├── streaming_policy/       # Online policy selection
+│   ├── frontier_replay/        # Structural update frontiers
+│   ├── symmetric_storage/     # Canonical pair storage
+│   └── sqlite_wal/             # File-backed SQLite execution
+├── 🧠 forecasting/
+│   ├── main.py
+│   ├── config.py
+│   ├── chronos_model.py        # Numerical consumer
+│   ├── hypergraph.py           # Hypergraph and mask construction
+│   ├── pairwise_causal.py
+│   ├── priors.py
+│   ├── variable_metadata.py
+│   ├── data_utils.py
+│   ├── train_eval.py
+│   └── requirements.txt
+└── 🔍 tests/
+    └── test_neighbor_cache.py
 ```
 
 Each experiment directory contains `run.py` and `analyze.py`. The policy calibration directory also stores the calibration inputs used by the streaming experiments.
