@@ -53,7 +53,6 @@ For chronological replay, the fitting prefix contains 8,640 observations for ETT
 📦 HyperRankIVM/
 ├── README.md
 ├── requirements.txt
-├── .gitignore
 ├── 📊 datasets/
 │   └── README.md
 ├── 🧪 experiments/
@@ -193,5 +192,3 @@ python -m unittest discover -s tests
 | Serial SQLite-to-consumer requests | 144 requests across 12 conditions |
 | Sparse-threshold vs. dense-state threshold | 1.168× geometric mean speedup of condition medians |
 | Fixed-model CPU forecast agreement | 16,515,072 identical forecast values |
-
-The included benchmark scripts cover controlled structural updates, policy selection, symmetric storage and file-backed SQLite execution. The six-dataset replay drivers, historical request traces and fixed-model checkpoints are not included; reproducing the corresponding paper results requires these additional artifacts. The forecasting entry point trains the application model separately. The database prototype supports serial execution.
